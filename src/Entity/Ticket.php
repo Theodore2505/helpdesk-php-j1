@@ -21,11 +21,16 @@ class Ticket
     private string $description;
     private string $priority;
     private string $status;
+    private User $creator;
+    private ?User $assignedTechnician = null;
+
+    private array $comments = [];
 
     public function __construct(
         int $id,
         string $title,
         string $description,
+        User $creator,
         string $priority,
         string $status
     ) {
@@ -34,6 +39,8 @@ class Ticket
         $this->description = $description;
         $this->changePriority($priority);
         $this->status = $status;
+        $this->creator = $creator;
+        $this->comments = [];
     }
 
     public function getId(): int
@@ -46,6 +53,11 @@ class Ticket
         return $this->title;
     }
 
+    public function getDescription(): string
+    {
+        return $this->description;
+    }
+
     public function getPriority(): string
     {
         return $this->priority;
@@ -54,6 +66,36 @@ class Ticket
     public function getStatus(): string
     {
         return $this->status;
+    }
+
+    public function getCreator(): User
+    {
+        return $this->creator;
+    }
+
+    public function assignTo(User $technician): void
+    {
+        $this->assignedTechnician = $technician;
+    }
+
+    public function getAssignedTechnician(): ?User
+    {
+        return $this->assignedTechnician;
+    }
+
+    public function unassign(): void
+    {
+        $this->assignedTechnician = null;
+    }
+
+    public function addComment(Comment $comment): void
+    {
+        $this->comments[] = $comment;
+    }
+
+    public function getComments(): array
+    {
+        return $this->comments;
     }
 
     public function getTicket1(): void
@@ -73,6 +115,12 @@ class Ticket
         echo "description : " . $this->description . "\n";
         echo "priorité : " . $this->priority . "\n";
         echo "status : " . $this->status . "\n";
+        echo "créateur : " . $this->creator->getName() . "\n";
+        echo "technicien : " . ($this->assignedTechnician->getName() ?? "aucun") . "\n";
+        echo "commentaires : (" . count($this->comments) . ") :\n";
+        foreach($this->comments as $comment) {
+            echo " - [" . $comment->getAuthor()->getName() . "] " . $comment->getContent() . "\n";
+        }
         echo "-----------------------------\n";
     }
 
