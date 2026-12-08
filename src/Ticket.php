@@ -99,4 +99,3 @@ class Ticket
         $this->status = "ferme";
     }
 }
-
