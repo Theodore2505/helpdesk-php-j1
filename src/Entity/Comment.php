@@ -1,6 +1,8 @@
 <?php
 
-class Comment
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
+
+class Comment implements NotifiableInterface
 {
     private int $id;
     private string $content;
@@ -14,7 +16,7 @@ class Comment
         User $author, 
         ?DateTimeImmutable $createdAt = null
     )
-    
+
     {
         if (trim($content) === '') {
             throw new InvalidArgumentException("Le commentaire ne peut pas être vide.");
@@ -44,5 +46,10 @@ class Comment
     public function getCreatedAt(): DateTimeImmutable
     {
         return $this->createdAt;
+    }
+
+    public function getNotificationMessage(): string
+    {
+        return 'Un nouveau commentaire a ete ajoute.';
     }
 }

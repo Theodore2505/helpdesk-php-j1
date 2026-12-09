@@ -1,6 +1,8 @@
 <?php
 
-class Ticket 
+require_once __DIR__ . '/../Contract/NotifiableInterface.php';
+
+class Ticket implements NotifiableInterface
 {
 
     private const ALLOWED_PRIORITIES = [
@@ -145,5 +147,10 @@ class Ticket
     public function close(): void 
     {
         $this->status = "ferme";
+    }
+
+    public function getNotificationMessage(): string
+    {
+        return 'Le ticket #' . $this->id . ' " ' . $this->title . '" est actuellement ' . $this->status . '.';
     }
 }
