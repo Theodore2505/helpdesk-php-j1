@@ -1,19 +1,16 @@
 <?php
 
+require_once __DIR__ . '/User.php';
+
 class Technician extends User
 {
     private string $speciality;
 
-    public function __construct(
-        string $firstName,
-        string $lastName,
-        string $email,
-        string $speciality
-    ) {
+    public function __construct(int $id, string $name, string $email, string $speciality) 
+    {
         parent::__construct(
             $id,
-            $firstName,
-            $lastName,
+            $name,
             $email
         );
 
@@ -23,5 +20,10 @@ class Technician extends User
     public function getSpeciality(): string
     {
         return $this->speciality;
+    }
+
+    public function getRole(): string 
+    {
+        return "Technicien";
     }
 }

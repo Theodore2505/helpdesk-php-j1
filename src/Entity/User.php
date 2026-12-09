@@ -1,18 +1,16 @@
 <?php
 
-class User
+abstract class User
 {
-    private int $id;
-    private string $name;
-    private string $email;
-    private string $role;
+    protected int $id;
+    protected string $name;
+    protected string $email;
 
-    public function __construct(int $id, string $name, string $email, string $role = 'user')
+    public function __construct(int $id, string $name, string $email)
     {
         $this->id = $id;
         $this->name = $name;
         $this->email = $email;
-        $this->role = $role;
     }
 
     public function getId(): int
@@ -30,8 +28,9 @@ class User
         return $this->email;
     }
 
-    public function getRole(): string
+    public function getDisplayName(): string
     {
-        return $this->role;
+        return $this->name;
     }
+    abstract public function getRole(): string;
 }

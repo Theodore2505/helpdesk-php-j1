@@ -7,7 +7,14 @@ class Comment
     private User $author;
     private DateTimeImmutable $createdAt;
 
-    public function __construct(int $id, string $content, User $author, ?DateTimeImmutable $createdAt = null)
+    public function __construct
+    (
+        int $id, 
+        string $content, 
+        User $author, 
+        ?DateTimeImmutable $createdAt = null
+    )
+    
     {
         if (trim($content) === '') {
             throw new InvalidArgumentException("Le commentaire ne peut pas être vide.");
