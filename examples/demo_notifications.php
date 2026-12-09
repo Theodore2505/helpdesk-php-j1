@@ -12,7 +12,6 @@ function displayNotification(NotifiableInterface $item): void
     echo $item->getNotificationMessage() . "\n";
 }
 
-// Exemple d'objets (adapte les arguments des constructeurs selon tes classes)
 $client = new Client
 (
     1, 
