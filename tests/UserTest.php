@@ -1,6 +1,6 @@
 <?php
 
-require_once __DIR__ . '/../examples/demo_heritage.php';
+require_once __DIR__ . '/../examples/demo_inheritance.php';
 require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Technician.php';

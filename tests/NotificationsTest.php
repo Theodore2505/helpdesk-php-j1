@@ -5,7 +5,7 @@ require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 require_once __DIR__ . '/../src/Entity/Ticket.php';
-require_once __DIR__ . '/../examples/demo_notifications.php';
+require_once __DIR__ . '/../examples/demo_polymorphism.php';
 
 assert($ticket instanceof NotifiableInterface);
 assert($comment instanceof NotifiableInterface);
