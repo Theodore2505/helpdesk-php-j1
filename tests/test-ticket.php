@@ -1,6 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../examples/demo.php';
 require_once __DIR__ . '/../src/Ticket.php';
 
 $Ticket1 = new Ticket(

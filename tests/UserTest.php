@@ -1,6 +1,5 @@
 <?php
 
-require_once __DIR__ . '/../examples/demo_heritage.php';
 require_once __DIR__ . '/../src/Entity/User.php';
 require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Technician.php';
@@ -17,7 +16,7 @@ $technician = new Technician
     2, 
     'Antoine Dupont', 
     'antoine@example.com', 
-    'Réseau'
+    'Rugby'
 );
 
 assert($client instanceof User);
@@ -30,6 +29,6 @@ assert($client->getRole() === 'Client');
 assert($technician->getName() === 'Antoine Dupont');
 assert($technician->getEmail() === 'antoine@example.com');
 assert($technician->getRole() === 'Technicien');
-assert($technician->getSpeciality() === 'Réseau');
+assert($technician->getSpeciality() === 'Rugby');
 
 echo "OK\n";

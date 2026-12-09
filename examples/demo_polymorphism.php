@@ -6,6 +6,7 @@ require_once __DIR__ . '/../src/Entity/Client.php';
 require_once __DIR__ . '/../src/Entity/Technician.php';
 require_once __DIR__ . '/../src/Entity/Comment.php';
 require_once __DIR__ . '/../src/Entity/Ticket.php';
+require_once __DIR__ . '/../tests/tests_notifications.php';
 
 function displayNotification(NotifiableInterface $item): void
 {
