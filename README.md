@@ -6,8 +6,8 @@ Application PHP orientée objet permettant de modéliser et gérer les demandes 
 
 ## Prérequis techniques
 
-- **Version de PHP :** PHP 8.4 (utilisable en ligne de commande via CLI)
-- **Base de données :** Aucune (les entités sont instanciées et manipulées en mémoire)
+- **Version de PHP :** PHP 8.6
+- **Base de données :** Aucune
 
 ---
 
