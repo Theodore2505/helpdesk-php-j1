@@ -1,14 +1,14 @@
 # Helpdesk — Architecture PHP en couches (Jour 3)
 
-Application PHP 8.4 orientée objet structurée en couches (Entities, Repositories, Services, Controllers, Exceptions) permettant de créer, consulter, fermer et supprimer des tickets informatiques avec une séparation stricte des responsabilités.
+Application PHP 8.6 orientée objet structurée en couches permettant de créer, consulter, fermer et supprimer des tickets informatiques avec une séparation stricte des responsabilités.
 
 ---
 
 ## Prérequis techniques
 
-- **Version de PHP :** PHP 8.4 (ou version compatible PHP 8)
-- **Outils :** Composer (autoloading PSR-4), Terminal, Git / GitHub, éditeur de code (VS Code)
-- **Base de données :** Aucune à cette étape (stockage temporaire en mémoire via `InMemoryTicketRepository`)
+- **Version de PHP :** PHP 8.6
+- **Outils :** Composer, Terminal, Git / GitHub, éditeur de code (VS Code)
+- **Base de données :** Aucune à cette étape
 
 ---
 
@@ -16,28 +16,26 @@ Application PHP 8.4 orientée objet structurée en couches (Entities, Repositori
 
 ```text
 helpdesk/
-├── public/
-│   └── index.php
-├── src/
-│   ├── Entities/
-│   │   ├── Ticket.php
-│   │   ├── User.php
-│   │   └── TicketStatus.php
-│   ├── Repositories/
-│   │   ├── TicketRepositoryInterface.php
-│   │   └── InMemoryTicketRepository.php
-│   ├── Services/
-│   │   └── TicketService.php
-│   ├── Controllers/
-│   │   └── TicketController.php
-│   └── Exceptions/
-│       └── TicketNotFoundException.php
-├── tests/
-│   └── TicketServiceTest.php
-├── docs/
-│   └── bilan-jour-3.md
-├── composer.json
-└── README.md
+|-- src/
+|   |-- Entities/
+|   |   |-- Ticket.php
+|   |   |-- User.php
+|   |-- Repositories/
+|   |   |-- TicketRepositoryInterface.php
+|   |   |-- InMemoryTicketRepository.php
+|   |-- Services/
+|   |   |-- TicketService.php
+|   |-- Controllers/
+|   |   |-- TicketController.php
+|   |-- Exceptions/
+|       |-- TicketNotFoundException.php
+|-- public/
+|   |-- index.php
+|-- tests/
+|   |-- TicketServiceTest.php
+|-- composer.json
+|-- README.md
+|-- .gitignore
 ```
 
 ---
