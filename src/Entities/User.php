@@ -1,16 +1,20 @@
 <?php
 
-abstract class User
+namespace App\Entities;
+
+use InvalidArgumentException;
+
+class User
 {
-    protected int $id;
-    protected string $name;
-    protected string $email;
+    private int $id;
+    private string $name;
+    private string $email;
 
     public function __construct(int $id, string $name, string $email)
     {
         $this->id = $id;
-        $this->name = $name;
-        $this->email = $email;
+        $this->setName($name);
+        $this->setEmail($email);
     }
 
     public function getId(): int
@@ -23,14 +27,26 @@ abstract class User
         return $this->name;
     }
 
+    public function setName(string $name): void
+    {
+        $name = trim($name);
+        if ($name === "") {
+            throw new InvalidArgumentException("Le nom est obligatoire");
+        }
+        $this->name = $name;
+    }
+
     public function getEmail(): string
     {
         return $this->email;
     }
 
-    public function getDisplayName(): string
+    public function setEmail(string $email): void
     {
-        return $this->name;
+        $email = trim($email);
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            throw new InvalidArgumentException("Adresse e-mail invalide");
+        }
+        $this->email = $email;
     }
-    abstract public function getRole(): string;
 }

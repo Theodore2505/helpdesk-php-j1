@@ -1,43 +1,43 @@
 ﻿<?php
 
-require_once __DIR__ . '/src/Ticket.php';
+require_once __DIR__ . '/../vendor/autoload.php';
 
-$ticket1 = new Ticket(
-    1,
-    "Ordinateur ne démarre plus",
-    "Le poste de travail reste bloqué au démarrage",
-    "haute",
-    "ouvert"
-);
+use App\Controllers\TicketController;
+use App\Entities\User;
+use App\Repositories\InMemoryTicketRepository;
+use App\Services\TicketService;
 
-$ticket2 = new Ticket(
-    2,
-    "Problème de connexion Wi-Fi",
-    "Déconnexions fréquentes sur le réseau interne",
-    "normale",
-    "ouvert"
-);
+$repository = new InMemoryTicketRepository();
+$service = new TicketService($repository);
+$controller = new TicketController($service);
 
-$ticket3 = new Ticket(
-    3,
-    "Accès à la messagerie impossible",
-    "Erreur d'authentification sur la boîte mail",
-    "critique",
-    "ouvert"
-);
+$alice = new User(1, 'Alice Martin', 'alice@example.com');
 
-echo "État initial des tickets\n";
-$ticket1->display();
-$ticket2->display();
-$ticket3->display();
+$ticket1 = $controller->create('Ecran noir au demarrage', 'Le moniteur reste noir.', $alice, 'haute');
+$ticket2 = $controller->create('Probleme de messagerie', 'Impossible de recevoir des e-mails.', $alice, 'normale');
 
-$ticket2->changePriority("haute");
+echo "=== Liste initiale des tickets ===\n";
+foreach ($controller->index() as $ticket) {
+    echo "#{$ticket->getId()} - {$ticket->getTitle()} [{$ticket->getStatus()}]\n";
+}
 
-$ticket1->changeTitle("Ordinateur ne démarre plus - alimentation HS");
+if ($ticket1 !== null) {
+    $consulted = $controller->show($ticket1->getId());
+    if ($consulted !== null) {
+        echo "\n=== Detail du ticket #{$consulted->getId()} ===\n";
+        echo "Titre : {$consulted->getTitle()} | Createur : {$consulted->getCreator()->getName()} | Statut : {$consulted->getStatus()}\n";
+    }
 
-$ticket3->close();
+    $controller->close($ticket1->getId());
 
-echo "État final des tickets\n";
-$ticket1->display();
-$ticket2->display();
-$ticket3->display();
+    echo "\n=== Liste apres fermeture du ticket #{$ticket1->getId()} ===\n";
+    foreach ($controller->index() as $ticket) {
+        echo "#{$ticket->getId()} - {$ticket->getTitle()} [{$ticket->getStatus()}]\n";
+    }
+
+    echo "\n=== Tentative de seconde fermeture ===\n";
+    $controller->close($ticket1->getId());
+}
+
+echo "\n=== Tentative de consultation d'un ticket inexistant ===\n";
+$controller->show(999);

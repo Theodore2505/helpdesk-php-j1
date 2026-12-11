@@ -1,8 +1,10 @@
 <?php
 
-require_once __DIR__ . '/../Contract/NotifiableInterface.php';
+namespace App\Entities;
 
-class Ticket implements NotifiableInterface
+use InvalidArgumentException;
+
+class Ticket
 {
 
     private const ALLOWED_PRIORITIES = [
@@ -26,8 +28,6 @@ class Ticket implements NotifiableInterface
     private User $creator;
     private ?User $assignedTechnician = null;
 
-    private array $comments = [];
-
     public function __construct(
         int $id,
         string $title,
@@ -40,9 +40,8 @@ class Ticket implements NotifiableInterface
         $this->changeTitle($title);
         $this->description = $description;
         $this->changePriority($priority);
-        $this->status = $status;
+        $this->setStatus($status);
         $this->creator = $creator;
-        $this->comments = [];
     }
 
     public function getId(): int
@@ -90,42 +89,6 @@ class Ticket implements NotifiableInterface
         $this->assignedTechnician = null;
     }
 
-    public function addComment(Comment $comment): void
-    {
-        $this->comments[] = $comment;
-    }
-
-    public function getComments(): array
-    {
-        return $this->comments;
-    }
-
-    public function getTicket1(): void
-    {
-        $this->display();
-    }
-
-    public function getTicket2(): void
-    {
-        $this->display();
-    }
-
-    public function display(): void 
-    {
-        echo "id : " . $this->id . "\n";
-        echo "titre : " . $this->title . "\n";
-        echo "description : " . $this->description . "\n";
-        echo "priorité : " . $this->priority . "\n";
-        echo "status : " . $this->status . "\n";
-        echo "créateur : " . $this->creator->getName() . "\n";
-        echo "technicien : " . ($this->assignedTechnician->getName() ?? "aucun") . "\n";
-        echo "commentaires : (" . count($this->comments) . ") :\n";
-        foreach($this->comments as $comment) {
-            echo " - [" . $comment->getAuthor()->getName() . "] " . $comment->getContent() . "\n";
-        }
-        echo "-----------------------------\n";
-    }
-
     public function changeTitle(string $newTitle): void
     {
         if (trim($newTitle) === '') {
@@ -144,13 +107,16 @@ class Ticket implements NotifiableInterface
         $this->priority = $newPriority;
     }
 
+    private function setStatus(string $status): void
+    {
+        if (!in_array($status, self::ALLOWED_STATUSES, true)) {
+            throw new InvalidArgumentException("Statut invalide.");
+        }
+        $this->status = $status;
+    }
+
     public function close(): void 
     {
         $this->status = "ferme";
-    }
-
-    public function getNotificationMessage(): string
-    {
-        return 'Le ticket #' . $this->id . ' " ' . $this->title . '" est actuellement ' . $this->status . '.';
     }
 }
