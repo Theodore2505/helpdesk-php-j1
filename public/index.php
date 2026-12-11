@@ -1,43 +1,39 @@
 ﻿<?php
 
+declare(strict_types=1);
+
+session_start();
+
 require_once __DIR__ . '/../vendor/autoload.php';
 
 use App\Controllers\TicketController;
-use App\Entities\User;
-use App\Repositories\InMemoryTicketRepository;
+use App\Repositories\TicketRepository;
 use App\Services\TicketService;
 
-$repository = new InMemoryTicketRepository();
+if (!isset($_SESSION['user'])) {
+    header('Location: /login.php');
+    exit;
+}
+
+$_SESSION['csrf_token'] ??= bin2hex(random_bytes(32));
+
+$repository = new TicketRepository();
 $service = new TicketService($repository);
 $controller = new TicketController($service);
 
-$alice = new User(1, 'Alice Martin', 'alice@example.com');
+$error = null;
 
-$ticket1 = $controller->create('Ecran noir au demarrage', 'Le moniteur reste noir.', $alice, 'haute');
-$ticket2 = $controller->create('Probleme de messagerie', 'Impossible de recevoir des e-mails.', $alice, 'normale');
-
-echo "=== Liste initiale des tickets ===\n";
-foreach ($controller->index() as $ticket) {
-    echo "#{$ticket->getId()} - {$ticket->getTitle()} [{$ticket->getStatus()}]\n";
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $token = (string) ($_POST['csrf_token'] ?? '');
+    if (!hash_equals((string) $_SESSION['csrf_token'], $token)) {
+        $error = 'Jeton CSRF invalide.';
+    } else {
+        $controller->store();
+    }
 }
 
-if ($ticket1 !== null) {
-    $consulted = $controller->show($ticket1->getId());
-    if ($consulted !== null) {
-        echo "\n=== Detail du ticket #{$consulted->getId()} ===\n";
-        echo "Titre : {$consulted->getTitle()} | Createur : {$consulted->getCreator()->getName()} | Statut : {$consulted->getStatus()}\n";
-    }
+$tickets = $service->getTickets();
+$user = $_SESSION['user'];
+$csrfToken = $_SESSION['csrf_token'];
 
-    $controller->close($ticket1->getId());
-
-    echo "\n=== Liste apres fermeture du ticket #{$ticket1->getId()} ===\n";
-    foreach ($controller->index() as $ticket) {
-        echo "#{$ticket->getId()} - {$ticket->getTitle()} [{$ticket->getStatus()}]\n";
-    }
-
-    echo "\n=== Tentative de seconde fermeture ===\n";
-    $controller->close($ticket1->getId());
-}
-
-echo "\n=== Tentative de consultation d'un ticket inexistant ===\n";
-$controller->show(999);
+require_once __DIR__ . '/../templates/tickets/index.php';
